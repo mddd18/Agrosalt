@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Agrosalt — dala monitoringi, sho‘rlanish tahlili va ekin tavsiyalari."
+    />
+    <title>Agrosalt — Fermer ish maydoni</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#bosh"
+        ><span class="brand-icon" aria-hidden="true">✦</span> Agrosalt</a
+      >
+      <nav aria-label="Asosiy menyu">
+        <a href="#bosh"><span aria-hidden="true">▦</span> Bosh sahifa</a>
+        <a href="#tahlil"><span aria-hidden="true">⌗</span> Tuproq tahlili</a>
+        <a href="#ekin"><span aria-hidden="true">♧</span> Ekin tavsiyalari</a>
+      </nav>
+      <div class="side-end">
+        <strong>Oqmang‘it demo dalasi</strong><small>Nukus tumani</small>
+      </div>
+    </aside>
+    <main>
+      <header class="top">
+        <span>Agrosalt / <strong id="crumb">Bosh sahifa</strong></span
+        ><span class="pill"><i></i> Demo rejimi</span>
+      </header>
+      <section data-page="bosh">
+        <div class="agro-hero">
+          <div class="agro-intro">
+            <p class="agro-location" id="dashboard-location">
+              Dala ma’lumotlari yuklanmoqda…
+            </p>
+            <h1>Dala holati va<br />ekin tavsiyalari</h1>
+            <div class="agro-action">
+              <button
+                class="button accent-button"
+                id="run-analysis"
+                type="button"
+                disabled
+              >
+                <span aria-hidden="true">✦</span> Tahlilni yangilash
+              </button>
+            </div>
+          </div>
+          <article class="weather-card" aria-labelledby="weather-title">
+            <div class="overview-title">
+              <h2 id="weather-title">Bugungi havo</h2>
+              <span class="weather-icon" aria-hidden="true">☀</span>
+            </div>
+            <div id="weather-current" role="status">
+              <strong id="weather-temp">—</strong>
+              <p id="weather-status">Harorat yuklanmoqda…</p>
+            </div>
+            <button id="weather-retry" type="button" class="secondary" hidden>
+              Qayta urinish
+            </button>
+            <a
+              class="weather-source"
+              href="https://open-meteo.com/"
+              target="_blank"
+              rel="noopener"
+              >Open-Meteo</a
+            >
+          </article>
+        </div>
+        <section
+          id="iot-telemetry"
+          class="card telemetry"
+          aria-labelledby="iot-telemetry-title"
+          hidden
+        >
+          <div class="telemetry-main">
+            <h2 id="iot-telemetry-title">IoT sinxronlash</h2>
+            <p>
+              <span class="telemetry-dot" aria-hidden="true"></span> Mock IoT ·
+              <span id="iot-interval"></span>
+            </p>
+          </div>
+          <dl class="telemetry-times">
+            <div>
+              <dt>Oxirgi paket</dt>
+              <dd id="iot-last-packet"></dd>
+            </div>
+            <div>
+              <dt>Keyingi paket</dt>
+              <dd id="iot-next-packet"></dd>
+            </div>
+            <div>
+              <dt>Qolgan vaqt</dt>
+              <dd id="iot-countdown" class="telemetry-countdown"></dd>
+            </div>
+          </dl>
+        </section>
+        <section class="ai-section" aria-labelledby="ai-title">
+          <div class="section-head ai-heading">
+            <h2 id="ai-title">
+              <span aria-hidden="true">✦</span> Agrosalt AI yordamchisi
+            </h2>
+            <span class="pill">Demo · qoida asosida</span>
+          </div>
+          <p id="analysis-status" class="analysis-status" role="status">
+            Mock IoT ma’lumotlari yuklanmoqda…
+          </p>
+          <div class="ai-grid" id="ai-results" hidden>
+            <article class="card ai-card">
+              <h3>Tuproq tahlili</h3>
+              <div id="dashboard-status" class="dashboard-result"></div>
+              <p id="dashboard-action" class="field-step"></p>
+              <a class="secondary" href="#tahlil">Tahlil va ishlov rejasi</a>
+            </article>
+            <article class="card ai-card">
+              <h3>Ekin tavsiyalari</h3>
+              <p id="dashboard-crop-count" class="crop-count"></p>
+              <ul
+                id="dashboard-crops"
+                class="crop-tags"
+                aria-label="Tavsiya qilingan ekinlar"
+              ></ul>
+              <a class="secondary" href="#ekin">Tavsiyalarni ko‘rish</a>
+            </article>
+          </div>
+        </section>
+        <article
+          class="card field-card"
+          id="sensor-data"
+          aria-labelledby="field-title"
+          hidden
+        >
+          <div class="overview-title">
+            <h2 id="field-title">Tuproq o‘lchovlari</h2>
+            <span class="pill">Mock IoT</span>
+          </div>
+          <div id="dashboard-measurements" class="dashboard-measurements"></div>
+        </article>
+      </section>
+      <section data-page="tahlil" hidden>
+        <div class="section-head">
+          <div>
+            <h1>Tuproq tahlili</h1>
+            <p id="soil-location">Dala ma’lumotlari yuklanmoqda…</p>
+          </div>
+          <a class="secondary" href="./data/iot-mock.json" download
+            >Mock JSON yuklash</a
+          >
+        </div>
+        <div id="iot-status" class="salinity-status" aria-live="polite"></div>
+        <div id="iot-metrics" class="salinity-metrics"></div>
+        <article id="iot-treatment" class="card" hidden>
+          <h2>Yerni yaxshilash rejasi</h2>
+          <ol id="iot-plan" class="iot-plan"></ol>
+        </article>
+        <details class="card history">
+          <summary>Hisoblash mezonlari</summary>
+          <p>
+            ECe — to‘yingan tuproq pastasi ekstraktining 25 °C dagi elektr
+            o‘tkazuvchanligi. Demo sensor qiymatlari kalibrlangan ECe bahosi
+            sifatida berilgan. Real qurilmada sensorning xom EC qiymatini
+            laboratoriya ECe natijasi bilan kalibrlash kerak.
+          </p>
+          <p>
+            ECe bo‘yicha darajalar (dS/m) — 2 dan past, 2–4, 4–8, 8–16 va 16 dan
+            yuqori yoki teng. Har bir oraliqning yuqori chegarasi keyingi
+            darajaga kiradi. SAR (natriyning adsorbsiya nisbati) xavfi alohida
+            belgilanadi. pH, namlik va harorat kontekst uchun ko‘rsatiladi.
+          </p>
+          <p>
+            Ekin chegaralari odatiy navlar uchun umumiy yo‘riq. Yakuniy tanlovda
+            nav, mavsum, sug‘orish suvi va laboratoriya natijasini hisobga
+            oling.
+          </p>
+        </details>
+      </section>
+      <section data-page="ekin" hidden>
+        <div class="section-head">
+          <div>
+            <h1>Ekin tavsiyalari</h1>
+            <p id="crop-location">Dala ma’lumotlari yuklanmoqda…</p>
+          </div>
+          <a class="secondary" href="#tahlil">Tuproq tahlilini ko‘rish</a>
+        </div>
+        <article class="card">
+          <div class="overview-title">
+            <h2>Sho‘rlanishga mos ekinlar</h2>
+            <span class="pill">Demo · qoida asosida</span>
+          </div>
+          <p id="iot-crop-summary" role="status">Tavsiyalar yuklanmoqda…</p>
+          <div id="iot-crops"></div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
